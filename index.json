@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "id": "my-pv/ac-thor-9s",
+      "name": "my-PV AC THOR 9s",
+      "version": "1.0",
+      "author": "starwarsfan",
+      "description": "Liest den Status eines my-PV AC THOR 9s über die lokale data.jsn (HTTP, ohne Anmeldung). Nur lesend. Temperaturen liefert das Gerät in 0,1 °C, die Netzfrequenz in mHz: die Objekte rechnen das per Formel um.",
+      "profile_schema": 1,
+      "path": "profiles/my-pv/ac-thor-9s/profile.json",
+      "sha256": "c81843a0f4a4aa7f9c7fd6f4c86280b3d753bd1df80b5c5b0ae212e88f145526"
+    }
+  ]
+}
