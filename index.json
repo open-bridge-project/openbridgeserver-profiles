@@ -2,6 +2,26 @@
   "schema": 1,
   "profiles": [
     {
+      "id": "evcc-io/evcc",
+      "name": "evcc",
+      "version": "1.0",
+      "author": "starwarsfan",
+      "description": "Liest Energiefluss, Batterie, Tarife und Ladepunkte aus der lokalen REST-API einer evcc-Instanz (/api/state, HTTP, ohne Anmeldung). Nur lesend: Schreiben verlangt bei evcc eine Anmeldung als Admin. Die Ladepunkt-Objekte nehmen den Index des Ladepunkts als Parameter, 0 ist der erste. Leistungen in W, Zählerstände in kWh, die Energie der Ladesitzung liefert evcc in Wh.",
+      "profile_schema": 1,
+      "path": "profiles/evcc-io/evcc/profile.json",
+      "sha256": "f25065305cfbca6e5563138a5ade566da74d40fc0accb4665bdb8f86a0dff611"
+    },
+    {
+      "id": "gplug/gplugm",
+      "name": "gPlugM (Tasmota, SML)",
+      "version": "1.0",
+      "author": "starwarsfan",
+      "description": "Liest einen Smart Meter über einen gPlugM mit Tasmota und SML-Script: Tasmota liefert die Werte des Scripts mit dem Befehl 'Status 10' über /cm (HTTP, ohne Anmeldung). Nur lesend. Die Feldnamen (Pi, Po, I1–I3, Ei, Eo, Ei1/Ei2, Eo1/Eo2) und das Präfix stammen aus dem SML-Script; getestet mit einem Landis+Gyr E450. Ein Script mit anderem Präfix trägt es im Instanzfeld ein.",
+      "profile_schema": 1,
+      "path": "profiles/gplug/gplugm/profile.json",
+      "sha256": "bfd343026c71fb801c521ab793c4a6c632bfbf38119bde37b55538fe308c8544"
+    },
+    {
       "id": "my-pv/ac-thor-9s",
       "name": "my-PV AC THOR 9s",
       "version": "1.0",
