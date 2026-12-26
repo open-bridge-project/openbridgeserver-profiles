@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "timezone": "Europe/Zurich",
+  "answers": [
+    {
+      "capability": "current_l1",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "I1": 1.055
+          }
+        }
+      }
+    },
+    {
+      "capability": "current_l2",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "I2": 0.325
+          }
+        }
+      }
+    },
+    {
+      "capability": "current_l3",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "I3": 0.355
+          }
+        }
+      }
+    },
+    {
+      "capability": "energy_export",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "Eo": 10625.495
+          }
+        }
+      }
+    },
+    {
+      "capability": "energy_export_t1",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "Eo1": 7700.052
+          }
+        }
+      }
+    },
+    {
+      "capability": "energy_export_t2",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "Eo2": 2924.986
+          }
+        }
+      }
+    },
+    {
+      "capability": "energy_import",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "Ei": 28738.227
+          }
+        }
+      }
+    },
+    {
+      "capability": "energy_import_t1",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "Ei1": 8677.093
+          }
+        }
+      }
+    },
+    {
+      "capability": "energy_import_t2",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "Ei2": 20060.212
+          }
+        }
+      }
+    },
+    {
+      "capability": "power_export",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "Po": 0.0
+          }
+        }
+      }
+    },
+    {
+      "capability": "power_import",
+      "params": {},
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "StatusSNS": {
+          "z": {
+            "Pi": 3809.0
+          }
+        }
+      }
+    }
+  ]
+}

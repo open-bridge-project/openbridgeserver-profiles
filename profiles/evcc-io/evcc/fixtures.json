@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "timezone": "Europe/Zurich",
+  "answers": [
+    {
+      "capability": "battery_power",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "battery": {
+          "power": 0
+        }
+      }
+    },
+    {
+      "capability": "battery_soc",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "battery": {
+          "soc": 19
+        }
+      }
+    },
+    {
+      "capability": "grid_energy_export",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "grid": {
+          "returnEnergy": 18421.759
+        }
+      }
+    },
+    {
+      "capability": "grid_energy_import",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "grid": {
+          "energy": 38385.9689
+        }
+      }
+    },
+    {
+      "capability": "grid_power",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "grid": {
+          "power": 3804.2000000000003
+        }
+      }
+    },
+    {
+      "capability": "home_power",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "homePower": 2652.7
+      }
+    },
+    {
+      "capability": "lp_charge_power",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "loadpoints": [
+          {
+            "chargePower": 0
+          }
+        ]
+      }
+    },
+    {
+      "capability": "lp_charging",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "loadpoints": [
+          {
+            "charging": false
+          }
+        ]
+      }
+    },
+    {
+      "capability": "lp_connected",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "loadpoints": [
+          {
+            "connected": false
+          }
+        ]
+      }
+    },
+    {
+      "capability": "lp_mode",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "loadpoints": [
+          {
+            "mode": "smart"
+          }
+        ]
+      }
+    },
+    {
+      "capability": "lp_session_energy",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "loadpoints": [
+          {
+            "sessionEnergy": 35224.458
+          }
+        ]
+      }
+    },
+    {
+      "capability": "lp_vehicle_soc",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "loadpoints": [
+          {
+            "vehicleSoc": 0
+          }
+        ]
+      }
+    },
+    {
+      "capability": "lp_vehicle_title",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "loadpoints": [
+          {
+            "vehicleTitle": ""
+          }
+        ]
+      }
+    },
+    {
+      "capability": "pv_power",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "pvPower": 0
+      }
+    },
+    {
+      "capability": "tariff_feedin",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "tariffFeedIn": 0.105
+      }
+    },
+    {
+      "capability": "tariff_grid",
+      "params": {
+        "loadpoint": 0
+      },
+      "fetched_at": "2026-12-26T18:59:22+01:00",
+      "body": {
+        "tariffGrid": 0.29
+      }
+    }
+  ]
+}

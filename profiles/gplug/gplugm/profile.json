@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "name": "gPlugM (Tasmota, SML)",
+  "version": "1.0",
+  "author": "starwarsfan",
+  "description": "Liest einen Smart Meter über einen gPlugM mit Tasmota und SML-Script: Tasmota liefert die Werte des Scripts mit dem Befehl 'Status 10' über /cm (HTTP, ohne Anmeldung). Nur lesend. Die Feldnamen (Pi, Po, I1–I3, Ei, Eo, Ei1/Ei2, Eo1/Eo2) und das Präfix stammen aus dem SML-Script; getestet mit einem Landis+Gyr E450. Ein Script mit anderem Präfix trägt es im Instanzfeld ein.",
+  "instance_fields": {
+    "meter": {
+      "type": "string",
+      "required": false,
+      "default": "z",
+      "label": "Präfix des Zählers",
+      "description": "Schlüssel des Zählers unter StatusSNS in der Antwort auf 'Status 10', meist 'z'"
+    }
+  },
+  "capabilities": {
+    "power_import": {
+      "kind": "poll",
+      "label": "Wirkleistung Bezug (OBIS 1.7.0)",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.Pi",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "power_export": {
+      "kind": "poll",
+      "label": "Wirkleistung Einspeisung (OBIS 2.7.0)",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.Po",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "current_l1": {
+      "kind": "poll",
+      "label": "Strom L1",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.I1",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "A"
+    },
+    "current_l2": {
+      "kind": "poll",
+      "label": "Strom L2",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.I2",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "A"
+    },
+    "current_l3": {
+      "kind": "poll",
+      "label": "Strom L3",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.I3",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "A"
+    },
+    "energy_import": {
+      "kind": "poll",
+      "label": "Zählerstand Bezug (OBIS 1.8.0)",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.Ei",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "kWh"
+    },
+    "energy_export": {
+      "kind": "poll",
+      "label": "Zählerstand Einspeisung (OBIS 2.8.0)",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.Eo",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "kWh"
+    },
+    "energy_import_t1": {
+      "kind": "poll",
+      "label": "Zählerstand Bezug Tarif 1 (OBIS 1.8.1)",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.Ei1",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "kWh"
+    },
+    "energy_import_t2": {
+      "kind": "poll",
+      "label": "Zählerstand Bezug Tarif 2 (OBIS 1.8.2)",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.Ei2",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "kWh"
+    },
+    "energy_export_t1": {
+      "kind": "poll",
+      "label": "Zählerstand Einspeisung Tarif 1 (OBIS 2.8.1)",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.Eo1",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "kWh"
+    },
+    "energy_export_t2": {
+      "kind": "poll",
+      "label": "Zählerstand Einspeisung Tarif 2 (OBIS 2.8.2)",
+      "request": {
+        "path": "/cm",
+        "query": {
+          "cmnd": "Status 10"
+        }
+      },
+      "value": "StatusSNS.${instance.meter}.Eo2",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "kWh"
+    }
+  },
+  "objects": {
+    "power_import": {
+      "capability": "power_import",
+      "name": "Smart Meter Leistung Bezug",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "power_export": {
+      "capability": "power_export",
+      "name": "Smart Meter Leistung Einspeisung",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "current_l1": {
+      "capability": "current_l1",
+      "name": "Smart Meter Strom L1",
+      "data_type": "FLOAT",
+      "unit": "A",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "current_l2": {
+      "capability": "current_l2",
+      "name": "Smart Meter Strom L2",
+      "data_type": "FLOAT",
+      "unit": "A",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "current_l3": {
+      "capability": "current_l3",
+      "name": "Smart Meter Strom L3",
+      "data_type": "FLOAT",
+      "unit": "A",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "energy_import": {
+      "capability": "energy_import",
+      "name": "Smart Meter Zählerstand Bezug",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "energy_export": {
+      "capability": "energy_export",
+      "name": "Smart Meter Zählerstand Einspeisung",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "energy_import_t1": {
+      "capability": "energy_import_t1",
+      "name": "Smart Meter Zählerstand Bezug Tarif 1",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "energy_import_t2": {
+      "capability": "energy_import_t2",
+      "name": "Smart Meter Zählerstand Bezug Tarif 2",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "energy_export_t1": {
+      "capability": "energy_export_t1",
+      "name": "Smart Meter Zählerstand Einspeisung Tarif 1",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    },
+    "energy_export_t2": {
+      "capability": "energy_export_t2",
+      "name": "Smart Meter Zählerstand Einspeisung Tarif 2",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "smartmeter",
+        "energie"
+      ]
+    }
+  }
+}

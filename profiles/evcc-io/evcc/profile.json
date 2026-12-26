@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "name": "evcc",
+  "version": "1.0",
+  "author": "starwarsfan",
+  "description": "Liest Energiefluss, Batterie, Tarife und Ladepunkte aus der lokalen REST-API einer evcc-Instanz (/api/state, HTTP, ohne Anmeldung). Nur lesend: Schreiben verlangt bei evcc eine Anmeldung als Admin. Die Ladepunkt-Objekte nehmen den Index des Ladepunkts als Parameter, 0 ist der erste. Leistungen in W, Zählerstände in kWh, die Energie der Ladesitzung liefert evcc in Wh.",
+  "binding_fields": {
+    "loadpoint": {
+      "type": "integer",
+      "default": 0,
+      "label": "Ladepunkt",
+      "description": "Index des Ladepunkts in evcc, 0 ist der erste"
+    }
+  },
+  "capabilities": {
+    "grid_power": {
+      "kind": "poll",
+      "label": "Netzleistung (+ Bezug, − Einspeisung)",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "grid.power",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "grid_energy_import": {
+      "kind": "poll",
+      "label": "Zählerstand Netzbezug",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "grid.energy",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "kWh"
+    },
+    "grid_energy_export": {
+      "kind": "poll",
+      "label": "Zählerstand Einspeisung",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "grid.returnEnergy",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "kWh"
+    },
+    "pv_power": {
+      "kind": "poll",
+      "label": "PV-Leistung",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "pvPower",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "home_power": {
+      "kind": "poll",
+      "label": "Hausverbrauch",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "homePower",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "battery_power": {
+      "kind": "poll",
+      "label": "Batterieleistung (+ Entladen, − Laden)",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "battery.power",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "battery_soc": {
+      "kind": "poll",
+      "label": "Batterie-Ladestand",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "battery.soc",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "%"
+    },
+    "tariff_grid": {
+      "kind": "poll",
+      "label": "Netztarif (Währung pro kWh)",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "tariffGrid",
+      "interval_s": 300,
+      "data_type": "FLOAT"
+    },
+    "tariff_feedin": {
+      "kind": "poll",
+      "label": "Einspeisevergütung (Währung pro kWh)",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "tariffFeedIn",
+      "interval_s": 300,
+      "data_type": "FLOAT"
+    },
+    "lp_charge_power": {
+      "kind": "poll",
+      "label": "Ladeleistung",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "loadpoints.${binding.loadpoint}.chargePower",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "lp_charging": {
+      "kind": "poll",
+      "label": "Lädt",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "loadpoints.${binding.loadpoint}.charging",
+      "interval_s": 60,
+      "data_type": "BOOLEAN"
+    },
+    "lp_connected": {
+      "kind": "poll",
+      "label": "Fahrzeug angeschlossen",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "loadpoints.${binding.loadpoint}.connected",
+      "interval_s": 60,
+      "data_type": "BOOLEAN"
+    },
+    "lp_mode": {
+      "kind": "poll",
+      "label": "Lademodus (off, now, minpv, pv, …)",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "loadpoints.${binding.loadpoint}.mode",
+      "interval_s": 60,
+      "data_type": "STRING"
+    },
+    "lp_session_energy": {
+      "kind": "poll",
+      "label": "Geladene Energie der Sitzung (Wh)",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "loadpoints.${binding.loadpoint}.sessionEnergy",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "Wh"
+    },
+    "lp_vehicle_soc": {
+      "kind": "poll",
+      "label": "Fahrzeug-Ladestand",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "loadpoints.${binding.loadpoint}.vehicleSoc",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "%"
+    },
+    "lp_vehicle_title": {
+      "kind": "poll",
+      "label": "Fahrzeug am Ladepunkt",
+      "request": {
+        "path": "/api/state"
+      },
+      "value": "loadpoints.${binding.loadpoint}.vehicleTitle",
+      "interval_s": 60,
+      "data_type": "STRING"
+    }
+  },
+  "objects": {
+    "grid_power": {
+      "capability": "grid_power",
+      "name": "evcc Netzleistung",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "evcc",
+        "energie"
+      ]
+    },
+    "grid_energy_import": {
+      "capability": "grid_energy_import",
+      "name": "evcc Zählerstand Netzbezug",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "evcc",
+        "energie"
+      ]
+    },
+    "grid_energy_export": {
+      "capability": "grid_energy_export",
+      "name": "evcc Zählerstand Einspeisung",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "evcc",
+        "energie"
+      ]
+    },
+    "pv_power": {
+      "capability": "pv_power",
+      "name": "evcc PV-Leistung",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "evcc",
+        "energie"
+      ]
+    },
+    "home_power": {
+      "capability": "home_power",
+      "name": "evcc Hausverbrauch",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "evcc",
+        "energie"
+      ]
+    },
+    "battery_power": {
+      "capability": "battery_power",
+      "name": "evcc Batterieleistung",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "evcc",
+        "energie"
+      ]
+    },
+    "battery_soc": {
+      "capability": "battery_soc",
+      "name": "evcc Batterie-Ladestand",
+      "data_type": "FLOAT",
+      "unit": "%",
+      "tags": [
+        "evcc",
+        "energie"
+      ]
+    },
+    "tariff_grid": {
+      "capability": "tariff_grid",
+      "name": "evcc Netztarif",
+      "data_type": "FLOAT",
+      "tags": [
+        "evcc",
+        "tarif"
+      ]
+    },
+    "tariff_feedin": {
+      "capability": "tariff_feedin",
+      "name": "evcc Einspeisevergütung",
+      "data_type": "FLOAT",
+      "tags": [
+        "evcc",
+        "tarif"
+      ]
+    },
+    "lp_charge_power": {
+      "capability": "lp_charge_power",
+      "name": "evcc Ladepunkt 1 Ladeleistung",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "evcc",
+        "wallbox"
+      ],
+      "params": {
+        "loadpoint": 0
+      }
+    },
+    "lp_charging": {
+      "capability": "lp_charging",
+      "name": "evcc Ladepunkt 1 lädt",
+      "data_type": "BOOLEAN",
+      "tags": [
+        "evcc",
+        "wallbox"
+      ],
+      "params": {
+        "loadpoint": 0
+      }
+    },
+    "lp_connected": {
+      "capability": "lp_connected",
+      "name": "evcc Ladepunkt 1 Fahrzeug angeschlossen",
+      "data_type": "BOOLEAN",
+      "tags": [
+        "evcc",
+        "wallbox"
+      ],
+      "params": {
+        "loadpoint": 0
+      }
+    },
+    "lp_mode": {
+      "capability": "lp_mode",
+      "name": "evcc Ladepunkt 1 Lademodus",
+      "data_type": "STRING",
+      "tags": [
+        "evcc",
+        "wallbox"
+      ],
+      "params": {
+        "loadpoint": 0
+      }
+    },
+    "lp_session_energy": {
+      "capability": "lp_session_energy",
+      "name": "evcc Ladepunkt 1 Energie der Sitzung",
+      "data_type": "FLOAT",
+      "unit": "kWh",
+      "tags": [
+        "evcc",
+        "wallbox"
+      ],
+      "value_formula": "x / 1000",
+      "params": {
+        "loadpoint": 0
+      }
+    },
+    "lp_vehicle_soc": {
+      "capability": "lp_vehicle_soc",
+      "name": "evcc Ladepunkt 1 Fahrzeug-Ladestand",
+      "data_type": "FLOAT",
+      "unit": "%",
+      "tags": [
+        "evcc",
+        "wallbox"
+      ],
+      "params": {
+        "loadpoint": 0
+      }
+    },
+    "lp_vehicle_title": {
+      "capability": "lp_vehicle_title",
+      "name": "evcc Ladepunkt 1 Fahrzeug",
+      "data_type": "STRING",
+      "tags": [
+        "evcc",
+        "wallbox"
+      ],
+      "params": {
+        "loadpoint": 0
+      }
+    }
+  }
+}
