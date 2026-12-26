@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "name": "my-PV AC THOR 9s",
+  "version": "1.0",
+  "author": "starwarsfan",
+  "description": "Liest den Status eines my-PV AC THOR 9s über die lokale data.jsn (HTTP, ohne Anmeldung). Nur lesend. Temperaturen liefert das Gerät in 0,1 °C, die Netzfrequenz in mHz: die Objekte rechnen das per Formel um.",
+  "capabilities": {
+    "power": {
+      "kind": "poll",
+      "label": "Leistung Heizstab gesamt",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "power_ac9",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "power_solar": {
+      "kind": "poll",
+      "label": "Leistung aus PV-Überschuss",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "power_solar_ac9",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "power_grid": {
+      "kind": "poll",
+      "label": "Leistung aus dem Netz",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "power_grid_ac9",
+      "interval_s": 60,
+      "data_type": "FLOAT",
+      "unit": "W"
+    },
+    "temp_water": {
+      "kind": "poll",
+      "label": "Temperatur Sensor 1 (0,1 °C)",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "temp1",
+      "interval_s": 60,
+      "data_type": "FLOAT"
+    },
+    "boost": {
+      "kind": "poll",
+      "label": "Warmwassersicherstellung aktiv (0/1)",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "boostactive",
+      "interval_s": 60,
+      "data_type": "INTEGER"
+    },
+    "ctrl_state": {
+      "kind": "poll",
+      "label": "Regelstatus",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "ctrlstate",
+      "interval_s": 300,
+      "data_type": "STRING"
+    },
+    "error_state": {
+      "kind": "poll",
+      "label": "Fehlerstatus (0 = kein Fehler)",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "error_state",
+      "interval_s": 300,
+      "data_type": "INTEGER"
+    },
+    "temp_power_stage": {
+      "kind": "poll",
+      "label": "Temperatur Leistungsteil (0,1 °C)",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "temp_ps",
+      "interval_s": 300,
+      "data_type": "FLOAT"
+    },
+    "voltage": {
+      "kind": "poll",
+      "label": "Netzspannung L1",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "volt_mains",
+      "interval_s": 300,
+      "data_type": "FLOAT",
+      "unit": "V"
+    },
+    "frequency": {
+      "kind": "poll",
+      "label": "Netzfrequenz (mHz)",
+      "request": {
+        "path": "/data.jsn"
+      },
+      "value": "freq",
+      "interval_s": 300,
+      "data_type": "FLOAT"
+    }
+  },
+  "objects": {
+    "power": {
+      "capability": "power",
+      "name": "AC THOR Leistung",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "heizstab",
+        "energie"
+      ]
+    },
+    "power_solar": {
+      "capability": "power_solar",
+      "name": "AC THOR Leistung PV",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "heizstab",
+        "energie"
+      ]
+    },
+    "power_grid": {
+      "capability": "power_grid",
+      "name": "AC THOR Leistung Netz",
+      "data_type": "FLOAT",
+      "unit": "W",
+      "tags": [
+        "heizstab",
+        "energie"
+      ]
+    },
+    "temp_water": {
+      "capability": "temp_water",
+      "name": "AC THOR Wassertemperatur",
+      "data_type": "FLOAT",
+      "unit": "°C",
+      "tags": [
+        "heizstab"
+      ],
+      "value_formula": "x / 10"
+    },
+    "boost": {
+      "capability": "boost",
+      "name": "AC THOR Boost aktiv",
+      "data_type": "INTEGER",
+      "tags": [
+        "heizstab"
+      ]
+    },
+    "ctrl_state": {
+      "capability": "ctrl_state",
+      "name": "AC THOR Regelstatus",
+      "data_type": "STRING",
+      "tags": [
+        "heizstab"
+      ]
+    },
+    "error_state": {
+      "capability": "error_state",
+      "name": "AC THOR Fehlerstatus",
+      "data_type": "INTEGER",
+      "tags": [
+        "heizstab"
+      ]
+    },
+    "temp_power_stage": {
+      "capability": "temp_power_stage",
+      "name": "AC THOR Temperatur Leistungsteil",
+      "data_type": "FLOAT",
+      "unit": "°C",
+      "tags": [
+        "heizstab"
+      ],
+      "value_formula": "x / 10"
+    },
+    "voltage": {
+      "capability": "voltage",
+      "name": "AC THOR Netzspannung",
+      "data_type": "FLOAT",
+      "unit": "V",
+      "tags": [
+        "heizstab"
+      ]
+    },
+    "frequency": {
+      "capability": "frequency",
+      "name": "AC THOR Netzfrequenz",
+      "data_type": "FLOAT",
+      "unit": "Hz",
+      "tags": [
+        "heizstab"
+      ],
+      "value_formula": "x / 1000"
+    }
+  }
+}

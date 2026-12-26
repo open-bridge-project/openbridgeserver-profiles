@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "timezone": "Europe/Zurich",
+  "answers": [
+    {
+      "capability": "boost",
+      "params": {},
+      "fetched_at": "2026-12-26T17:04:14+01:00",
+      "body": {
+        "boostactive": 0
+      }
+    },
+    {
+      "capability": "ctrl_state",
+      "params": {},
+      "fetched_at": "2026-12-26T17:04:05+01:00",
+      "body": {
+        "ctrlstate": "Conn. to Home Manager"
+      }
+    },
+    {
+      "capability": "error_state",
+      "params": {},
+      "fetched_at": "2026-12-26T17:00:05+01:00",
+      "body": {
+        "error_state": 0
+      }
+    },
+    {
+      "capability": "frequency",
+      "params": {},
+      "fetched_at": "2026-12-26T17:02:05+01:00",
+      "body": {
+        "freq": 49982
+      }
+    },
+    {
+      "capability": "power",
+      "params": {},
+      "fetched_at": "2026-12-26T17:03:25+01:00",
+      "body": {
+        "power_ac9": 0
+      }
+    },
+    {
+      "capability": "power_grid",
+      "params": {},
+      "fetched_at": "2026-12-26T17:04:04+01:00",
+      "body": {
+        "power_grid_ac9": 0
+      }
+    },
+    {
+      "capability": "power_solar",
+      "params": {},
+      "fetched_at": "2026-12-26T17:03:25+01:00",
+      "body": {
+        "power_solar_ac9": 0
+      }
+    },
+    {
+      "capability": "temp_power_stage",
+      "params": {},
+      "fetched_at": "2026-12-26T17:00:05+01:00",
+      "body": {
+        "temp_ps": 331
+      }
+    },
+    {
+      "capability": "temp_water",
+      "params": {},
+      "fetched_at": "2026-12-26T17:04:04+01:00",
+      "body": {
+        "temp1": 541
+      }
+    },
+    {
+      "capability": "voltage",
+      "params": {},
+      "fetched_at": "2026-12-26T17:02:05+01:00",
+      "body": {
+        "volt_mains": 233
+      }
+    }
+  ]
+}

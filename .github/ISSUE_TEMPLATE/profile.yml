@@ -1,0 +1,51 @@
+name: Submit a profile
+description: Share an HTTP API profile without Git; the team turns it into a pull request.
+title: "Profile: <manufacturer> <device>"
+labels: ["profile"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Export the profile with **Export profile** and the test data with **Export test data** in OBS
+        (**Adapters** → **Profile & objects** on the instance). Drag both files into the fields below.
+  - type: input
+    id: device
+    attributes:
+      label: Manufacturer and device
+      placeholder: "my-PV AC THOR 9s"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware you tested with
+    validations:
+      required: true
+  - type: textarea
+    id: profile
+    attributes:
+      label: profile.json
+      description: Attach the file or paste its content.
+    validations:
+      required: true
+  - type: textarea
+    id: fixtures
+    attributes:
+      label: fixtures.json
+      description: Attach the file or paste its content.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes for other users
+      description: What the profile reads or does, limits of the device, anything that surprised you.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The profile names me as `author`, and I may share it under the licence of this repository.
+          required: true
+        - label: I looked at fixtures.json; it holds nothing I would not publish.
+          required: true

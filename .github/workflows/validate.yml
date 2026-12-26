@@ -1,0 +1,90 @@
+name: Validate profiles
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The profiles are checked by open bridge server itself, not by a copy of its schema.
+  # Interim until the move into the organisation and the merge of #1627:
+  # then open-bridge-project/openbridgeserver and main.
+  OBS_REPOSITORY: abeggled/openbridgeserver
+  OBS_REF: feature/1627-api-adapter-profile-catalog
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: index.json is written by CI only
+        if: github.event_name == 'pull_request'
+        run: |
+          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qx 'index.json'; then
+            echo "::error file=index.json::index.json is generated on main; leave it out of the pull request"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.OBS_REPOSITORY }}
+          ref: ${{ env.OBS_REF }}
+          path: .obs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: .obs/requirements.txt
+
+      - name: Install open bridge server
+        run: pip install -r .obs/requirements.txt
+
+      - name: Check every profile against its test data
+        run: |
+          status=0
+          for dir in profiles/*/*/; do
+            if [ ! -f "$dir/profile.json" ] || [ ! -f "$dir/fixtures.json" ] || [ ! -f "$dir/README.md" ]; then
+              echo "::error file=$dir::every profile folder has profile.json, fixtures.json and README.md"
+              status=1
+              continue
+            fi
+            echo "── $dir"
+            PYTHONPATH=.obs python -m obs.adapters.http_api.check "$dir/profile.json" --fixtures "$dir/fixtures.json" || status=1
+          done
+          exit $status
+
+      - name: Folder names
+        run: python tools/build_index.py --check
+
+  index:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Write index.json
+        run: python tools/build_index.py
+      - name: Commit index.json
+        run: |
+          if git diff --quiet -- index.json && git ls-files --error-unmatch index.json >/dev/null 2>&1; then
+            echo "index.json is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Update index.json"
+          git push
