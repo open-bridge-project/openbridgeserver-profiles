@@ -1,5 +1,7 @@
 # open bridge server profiles
 
+> 🇩🇪 [Deutsche Version](README.de.md)
+
 Profiles for the **HTTP API** adapter of [open bridge server](https://github.com/open-bridge-project/openbridgeserver) (OBS),
 written by users for users. A profile describes an HTTP API declaratively: which requests exist, where a value sits in the
 answer and which datapoints OBS proposes. It holds no code, no hosts and no credentials; those belong to the OBS instance.
@@ -9,9 +11,15 @@ owns a device knows it best.
 
 ## Use a profile
 
-In OBS, open **Adapters**, then **Profile & objects** on an HTTP API instance, and choose **From catalog**. OBS reads
-[`index.json`](index.json) of this repository, checks the SHA-256 of the profile you pick and shows a preview before
-anything changes. You can also download a `profile.json` from here and use **Import profile**.
+In OBS, choose **From catalog** in one of two places, as an admin:
+
+- **When you create or edit an HTTP API instance** under **Adapters**, next to **Load file**. **Preview** puts the profile
+  into the form, and OBS checks the catalog entry again when you save.
+- **In Profile & objects** of an existing instance. **Preview** shows what changes before anything does; this is the way
+  to update a profile.
+
+OBS reads [`index.json`](index.json) of this repository and checks the SHA-256 of the profile you pick. You can also
+download a `profile.json` from here and use **Load file** or **Import profile**.
 
 ## Share a profile
 

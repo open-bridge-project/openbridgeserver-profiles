@@ -1,5 +1,7 @@
 # Contributing a profile
 
+> 🇩🇪 [Deutsche Version](CONTRIBUTING.de.md)
+
 Thank you for sharing a profile. A good profile works for others without them having to read its JSON.
 
 ## What a contribution contains
